@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dookie Calls — Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:#000;color:#fff;font-family:'Share Tech Mono',monospace;min-height:100vh;padding:40px 20px}
+    .hud-corner{position:fixed;width:24px;height:24px;border-color:#cc1a1a;border-style:solid;border-width:0}
+    .hud-corner.tl{top:16px;left:16px;border-top-width:2px;border-left-width:2px}
+    .hud-corner.tr{top:16px;right:16px;border-top-width:2px;border-right-width:2px}
+    .hud-corner.bl{bottom:16px;left:16px;border-bottom-width:2px;border-left-width:2px}
+    .hud-corner.br{bottom:16px;right:16px;border-bottom-width:2px;border-right-width:2px}
+    .back{display:inline-block;margin-bottom:40px;color:#cc1a1a;text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:.1em;border:1px solid #cc1a1a;padding:6px 16px;font-size:14px;transition:background .2s}
+    .back:hover{background:#cc1a1a;color:#000}
+    .wrap{max-width:900px;margin:0 auto}
+    .proj-badge{font-size:12px;color:#cc1a1a;letter-spacing:.2em;margin-bottom:12px}
+    h1{font-family:'Rajdhani',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1;margin-bottom:16px}
+    .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#4ade80;margin-bottom:32px}
+    .status::before{content:'●'}
+    .desc{font-size:15px;line-height:1.8;color:#aaa;max-width:600px;margin-bottom:40px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+    .tag{border:1px solid #333;padding:4px 12px;font-size:12px;letter-spacing:.1em;color:#888}
+    .section-label{font-size:11px;letter-spacing:.25em;color:#cc1a1a;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #1a1a1a}
+    .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:48px}
+    .feat{border:1px solid #1a1a1a;padding:20px;position:relative}
+    .feat::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:#cc1a1a}
+    .feat-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;margin-bottom:6px}
+    .feat-desc{font-size:12px;color:#666;line-height:1.6}
+    .code-block{background:#0a0a0a;border:1px solid #1a1a1a;border-left:3px solid #cc1a1a;padding:24px;overflow-x:auto;margin-bottom:48px}
+    .code-block pre{font-size:13px;line-height:1.7;color:#ccc}
+    .kw{color:#cc1a1a}
+    .fn{color:#7dd3fc}
+    .str{color:#86efac}
+    .cm{color:#444}
+    .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:48px}
+    .stack-item{border:1px solid #1a1a1a;padding:16px;text-align:center}
+    .stack-item .name{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;margin-bottom:4px}
+    .stack-item .role{font-size:11px;color:#555;letter-spacing:.1em}
+  </style>
+</head>
+<body>
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+
+  <div class="wrap">
+    <a class="back" href="../../index.html">← BACK TO PORTFOLIO</a>
+
+    <div class="proj-badge">[ PROJECT 01 ] // MOBILE APPLICATION</div>
+    <h1>Dookie Calls</h1>
+    <div class="status">DEPLOYED — React Native / Expo</div>
+    <p class="desc">A full-stack mobile contacts manager built with React Native and Expo. Features real-time CRUD operations, SQLite local database, live search filtering, and a polished UI — all built from scratch without templates.</p>
+    <div class="tags">
+      <span class="tag">React Native</span>
+      <span class="tag">Expo</span>
+      <span class="tag">SQLite</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">CRUD</span>
+      <span class="tag">Mobile UI</span>
+    </div>
+
+    <div class="section-label">// CORE FEATURES</div>
+    <div class="features">
+      <div class="feat">
+        <div class="feat-title">CONTACT MANAGEMENT</div>
+        <div class="feat-desc">Add, edit and delete contacts with name, phone and email fields. Full CRUD operations backed by SQLite.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-title">LIVE SEARCH</div>
+        <div class="feat-desc">Real-time filtering of contacts as you type — queries run directly against the local database.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-title">LOCAL DATABASE</div>
+        <div class="feat-desc">SQLite storage via Expo — data persists between app sessions without requiring a backend server.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-title">AVATAR INITIALS</div>
+        <div class="feat-desc">Auto-generated colour avatars using contact name initials for quick visual identification.</div>
+      </div>
+    </div>
+
+    <div class="section-label">// CODE SAMPLE — App.js (excerpt)</div>
+    <div class="code-block"><pre><span class="kw">import</span> React, { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> database <span class="kw">from</span> <span class="str">'./database'</span>;
+
+<span class="kw">export default function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [contacts, setContacts] = <span class="fn">useState</span>([]);
+  <span class="kw">const</span> [searchQuery, setSearchQuery] = <span class="fn">useState</span>(<span class="str">''</span>);
+
+  <span class="fn">useEffect</span>(() => { <span class="fn">loadContacts</span>(); }, []);
+
+  <span class="kw">const</span> <span class="fn">loadContacts</span> = <span class="kw">async</span> () => {
+    <span class="kw">const</span> all = <span class="kw">await</span> database.<span class="fn">getAllContacts</span>();
+    <span class="fn">setContacts</span>(all);
+  };
+
+  <span class="kw">const</span> <span class="fn">handleSave</span> = <span class="kw">async</span> () => {
+    <span class="kw">if</span> (editingContact) {
+      <span class="kw">await</span> database.<span class="fn">updateContact</span>(editingContact.id, formData);
+    } <span class="kw">else</span> {
+      <span class="kw">await</span> database.<span class="fn">addContact</span>(formData);
+    }
+    <span class="kw">await</span> <span class="fn">loadContacts</span>();
+    <span class="fn">closeModal</span>();
+  };
+  <span class="cm">// ... render, FlatList, Modal, StyleSheet</span>
+}</pre></div>
+
+    <div class="section-label">// TECH STACK</div>
+    <div class="stack-grid">
+      <div class="stack-item"><div class="name">React Native</div><div class="role">UI FRAMEWORK</div></div>
+      <div class="stack-item"><div class="name">Expo</div><div class="role">BUILD PLATFORM</div></div>
+      <div class="stack-item"><div class="name">SQLite</div><div class="role">LOCAL DATABASE</div></div>
+      <div class="stack-item"><div class="name">JavaScript</div><div class="role">LANGUAGE</div></div>
+      <div class="stack-item"><div class="name">FlatList</div><div class="role">VIRTUALIZED LIST</div></div>
+      <div class="stack-item"><div class="name">AsyncStorage</div><div class="role">PERSISTENCE</div></div>
+    </div>
+  </div>
+</body>
+</html>

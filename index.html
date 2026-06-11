@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Akhil Kanumetta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ── CURSOR ── -->
+  <div class="cur-dot" id="curDot"></div>
+  <div class="cur-ring" id="curRing"></div>
+
+  <!-- ── PRELOADER ── -->
+  <div class="boot" id="boot">
+    <div class="boot-corner tl"></div>
+    <div class="boot-corner tr"></div>
+    <div class="boot-corner bl"></div>
+    <div class="boot-corner br"></div>
+    <div class="boot-inner">
+      <div class="boot-status">CONNECTED</div>
+      <div class="boot-req">&gt; REQUEST : AKHIL.KANUMETTA</div>
+      <div class="boot-log" id="bootLog"></div>
+      <div class="boot-bar-wrap">
+        <div class="boot-bar-left">
+          <div class="boot-bar-cmd">CHANNELS_INIT\EXEC_PREFLIGHT</div>
+          <div class="boot-bar-cmd">: VALIDATING PROFILE PROTOCOLS</div>
+          <div class="boot-bar-cmd">ONLINE : DEPLOY AGENT&gt;</div>
+          <div class="boot-bar-cmd">USER@AKHILK-$ LAUNCH</div>
+          <div class="boot-bar-cmd">--MAINFRAME</div>
+        </div>
+        <div class="boot-bar-center">
+          <span class="boot-pct" id="bootPct">PROGRESS 0%</span>
+        </div>
+        <div class="boot-bar-right">
+          <div>BUILD 1.0</div>
+          <div>PROJECT AKHIL</div>
+        </div>
+      </div>
+      <div class="boot-prog"><div class="boot-prog-fill" id="bootFill"></div></div>
+    </div>
+  </div>
+
+  <!-- ── HUD FRAME (always visible) ── -->
+  <div class="hud" id="hud">
+    <!-- corners -->
+    <div class="hud-c tl"></div>
+    <div class="hud-c tr"></div>
+    <div class="hud-c bl"></div>
+    <div class="hud-c br"></div>
+    <!-- top decorations -->
+    <div class="hud-top-deco left">&#x2FFF;&#x2FFF;&#x2FFF;</div>
+    <div class="hud-top-deco right">&#x2FFF;&#x2FFF;&#x2FFF;</div>
+    <div class="hud-top-deco center-slashes">&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;&#x2215;</div>
+    <!-- bottom decorations -->
+    <div class="hud-bot-deco left">&#x2FFF;&#x2FFF;&#x2FFF;</div>
+    <div class="hud-bot-deco right">&#x2FFF;&#x2FFF;&#x2FFF;</div>
+    <div class="hud-bot-line"></div>
+    <!-- left/right side arrows -->
+    <div class="hud-side left"><span>&#x25C4;</span><span>&#x25C4;</span></div>
+    <div class="hud-side right"><span>&#x25BA;</span><span>&#x25BA;</span></div>
+    <!-- top bar content -->
+    <div class="hud-tl-text">[ IT SYSTEMS ] // CYBER SECURITY // PROBLEM SOLVING &gt; ENGINEERING<br/>STRATEGIES # DISTINCTION-LEVEL [ACADEMIC PERFORMANCE]</div>
+    <div class="hud-tr-text">01001010 01101011 01101000 01101001<br/>01101100 00100000 01001011 01100001<br/>01101110 01110101</div>
+    <!-- center top: MENU + power btn -->
+    <div class="hud-menu-wrap">
+      <div class="hud-menu-label">MENU</div>
+      <button class="hud-power" id="menuBtn" aria-label="Menu">
+        <svg width="38" height="38" viewBox="0 0 38 38"><circle cx="19" cy="19" r="16" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M19 9 V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12.5 A10 10 0 1 0 26 12.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── FULLSCREEN MENU OVERLAY ── -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-corner tl"></div>
+    <div class="menu-corner tr"></div>
+    <div class="menu-corner bl"></div>
+    <div class="menu-corner br"></div>
+    <nav class="menu-nav">
+      <a href="#hero"       class="menu-link" data-num="01">Hero</a>
+      <a href="#about"      class="menu-link" data-num="02">About</a>
+      <a href="#projects"   class="menu-link" data-num="03">Projects</a>
+      <a href="#education"  class="menu-link" data-num="04">Education</a>
+      <a href="#skills"     class="menu-link" data-num="05">Skills</a>
+      <a href="#contact"    class="menu-link" data-num="06">Contact</a>
+    </nav>
+    <div class="menu-close" id="menuClose">[ CLOSE ]</div>
+  </div>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="section hero-section" id="hero">
+      <div class="hero-bg-letter">A</div>
+      <div class="hero-layout">
+        <div class="hero-left">
+          <a href="#contact" class="btn-red">INITIATE CONTACT <span class="btn-arrow">&#x25BA;</span></a>
+        </div>
+        <div class="hero-center">
+          <h1 class="hero-name">Akhil<br/>Kanumetta</h1>
+          <div class="hero-tagline">
+            <div class="tagline-line">SKILLED.</div>
+            <div class="tagline-line">DRIVEN.</div>
+            <div class="tagline-line">READY.</div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <p class="hero-desc">BASED IN READING, UK. STUDYING BTEC LEVEL&nbsp;3 IT — ACHIEVING DISTINCTION GRADES. SEEKING PART-TIME OR ENTRY-LEVEL ROLES IN TECHNOLOGY &amp; ENGINEERING.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [01] ABOUT -->
+    <section class="section" id="about">
+      <div class="sec-num-title">
+        <span class="sec-num">[01]</span>
+        <h2 class="sec-title">PROFILE.<br/>DECODED.</h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-icon">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="55" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+            <circle cx="60" cy="45" r="18" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M20 105 Q60 75 100 105" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M35 115 Q60 85 85 115" stroke="rgba(255,255,255,0.4)" stroke-width="1" fill="none"/>
+          </svg>
+          <div class="about-icon-bracket tl"></div>
+          <div class="about-icon-bracket br"></div>
+        </div>
+        <div class="about-body">
+          <p class="about-text">Motivated and reliable IT student with strong foundations in IT systems, software development basics, and engineering principles. Achieved <span class="text-red">Distinction grades</span> at Level 2, demonstrating commitment, technical ability, and consistency.</p>
+          <p class="about-text">A quick learner with a strong work ethic, seeking a part-time or entry-level role to gain practical experience alongside studies.</p>
+          <div class="about-meta">
+            <div class="meta-item"><span class="meta-label">LOCATION</span><span class="meta-val">Reading, UK</span></div>
+            <div class="meta-item"><span class="meta-label">EMAIL</span><span class="meta-val">Akhil.kanumetta@gmail.com</span></div>
+            <div class="meta-item"><span class="meta-label">PHONE</span><span class="meta-val">07824 035891</span></div>
+            <div class="meta-item"><span class="meta-label">STATUS</span><span class="meta-val text-red">OPEN TO WORK</span></div>
+          </div>
+        </div>
+        <div class="about-aside">
+          <div class="aside-label">AI-DRIVEN STUDENT.<br/>COMMAND OF THE TECH DOMAIN.</div>
+          <a href="mailto:Akhil.kanumetta@gmail.com" class="btn-bordered">Contact Me &nbsp;&#x2192;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- [02] CAPABILITIES -->
+    <section class="section" id="capabilities">
+      <div class="caps-grid">
+        <div class="cap-card">
+          <p>Strong IT foundations covering computer hardware, software, databases, and cyber security — applied through real coursework projects.</p>
+          <div class="cap-footer">ESTABLISHING THE FOUNDATION FOR TECHNICAL EXCELLENCE.</div>
+        </div>
+        <div class="cap-card">
+          <p>Logical problem-solving and analytical thinking applied to engineering and software challenges, with attention to quality and detail.</p>
+          <div class="cap-footer">INTELLIGENCE, APPLIED AND AMPLIFIED.</div>
+        </div>
+        <div class="cap-card">
+          <p>Reliable team and independent worker. Strong communication, time management, and project documentation skills.</p>
+          <div class="cap-footer">MAXIMIZING THE CAPABILITY OF YOUR TEAM.</div>
+        </div>
+      </div>
+      <div class="caps-btn-wrap">
+        <a href="#skills" class="btn-bordered">Full Skills &nbsp;&#x2192;</a>
+      </div>
+    </section>
+
+    <!-- [03] PROJECTS -->
+    <section class="section" id="projects">
+      <div class="sec-num-title">
+        <span class="sec-num">[03]</span>
+        <h2 class="sec-title">DEPLOYED<br/>PROJECTS.</h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="proj-card" data-index="01">
+          <div class="proj-scan"></div>
+          <div class="proj-header">
+            <span class="proj-index">[ 01 ]</span>
+            <span class="proj-status status-live">● DEPLOYED</span>
+          </div>
+          <h3 class="proj-name">DOOKIE CALLS</h3>
+          <p class="proj-desc">A full-stack React Native contacts app built with Expo. Features real-time CRUD operations, SQLite local database, live search filtering, and a polished mobile UI — all built from scratch.</p>
+          <div class="proj-tags">
+            <span>React Native</span>
+            <span>Expo</span>
+            <span>SQLite</span>
+            <span>JavaScript</span>
+          </div>
+          <div class="proj-footer">
+            <span class="proj-type">MOBILE APP</span>
+            <div class="proj-links">
+              <a class="proj-link" href="projects/dookie-calls/index.html" target="_blank">[ VIEW ]</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card proj-wip" data-index="02">
+          <div class="proj-scan"></div>
+          <div class="proj-header">
+            <span class="proj-index">[ 03 ]</span>
+            <span class="proj-status status-wip">◌ IN PROGRESS</span>
+          </div>
+          <h3 class="proj-name">REPLUS</h3>
+          <p class="proj-desc">Currently in development. Details classified — deployment incoming.</p>
+          <div class="proj-tags">
+            <span>TBD</span>
+          </div>
+          <div class="proj-footer">
+            <span class="proj-type">UPCOMING</span>
+            <div class="proj-links">
+              <span class="proj-link-disabled">[ CLASSIFIED ]</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- [04] EDUCATION -->
+    <section class="section" id="education">
+      <div class="sec-num-title">
+        <span class="sec-num">[04]</span>
+        <h2 class="sec-title">ACADEMIC<br/>CREDENTIALS.</h2>
+      </div>
+      <div class="edu-list">
+        <div class="edu-row">
+          <div class="edu-row-left">
+            <div class="edu-degree">BTEC LEVEL 3 EXTENDED DIPLOMA IN IT</div>
+            <div class="edu-bar red"></div>
+          </div>
+          <div class="edu-row-right bracket-box">
+            <span class="edu-meta">Reading College · 2024–2025 · <span class="text-red">CURRENT</span></span>
+            <p>IT systems &amp; hardware · Software development · Database basics · Cyber security · Project planning · Problem solving · HTML/CSS/JavaScript · React Native · Mobile app development · SQLite databases</p>
+          </div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-row-left">
+            <div class="edu-degree">BTEC LEVEL 2 ENGINEERING</div>
+            <div class="edu-bar"></div>
+          </div>
+          <div class="edu-row-right bracket-box">
+            <span class="edu-meta">Reading College · 2024–2025</span>
+            <p>Engineering principles · Mechanical &amp; electrical systems · Technical drawings · Quality control</p>
+          </div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-row-left">
+            <div class="edu-degree">BTEC LEVEL 2 IT</div>
+            <div class="edu-bar red"></div>
+          </div>
+          <div class="edu-row-right bracket-box">
+            <span class="edu-meta">Reading College · 2023–2024 · <span class="text-red">DISTINCTION ★</span></span>
+            <p>Computer hardware &amp; software · Microsoft Office · IT support &amp; fault troubleshooting · Cyber security fundamentals</p>
+          </div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-row-left">
+            <div class="edu-degree">GCSEs</div>
+            <div class="edu-bar"></div>
+          </div>
+          <div class="edu-row-right bracket-box">
+            <span class="edu-meta">Maiden Erlegh School, Reading</span>
+            <p>Including English and Mathematics</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [05] SKILLS -->
+    <section class="section" id="skills">
+      <div class="sec-num-title">
+        <span class="sec-num">[05]</span>
+        <h2 class="sec-title">SKILLS &amp;<br/>CAPABILITIES.</h2>
+      </div>
+      <div class="skills-cols">
+        <div class="skills-col">
+          <div class="skills-col-label">DEVELOPMENT</div>
+          <div class="skill-item">HTML5<span class="skill-bar"><span style="width:80%"></span></span></div>
+          <div class="skill-item">CSS3<span class="skill-bar"><span style="width:75%"></span></span></div>
+          <div class="skill-item">JavaScript<span class="skill-bar"><span style="width:65%"></span></span></div>
+          <div class="skill-item">React Native<span class="skill-bar"><span style="width:60%"></span></span></div>
+          <div class="skill-item">Expo<span class="skill-bar"><span style="width:60%"></span></span></div>
+          <div class="skill-item">SQLite<span class="skill-bar"><span style="width:55%"></span></span></div>
+        </div>
+        <div class="skills-col">
+          <div class="skills-col-label">TECHNICAL</div>
+          <div class="skill-item">Windows 11<span class="skill-bar"><span style="width:90%"></span></span></div>
+          <div class="skill-item">Visual Studio Code<span class="skill-bar"><span style="width:80%"></span></span></div>
+          <div class="skill-item">IT Systems &amp; Hardware<span class="skill-bar"><span style="width:80%"></span></span></div>
+          <div class="skill-item">Cyber Security Awareness<span class="skill-bar"><span style="width:75%"></span></span></div>
+          <div class="skill-item">Digital File Management<span class="skill-bar"><span style="width:85%"></span></span></div>
+          <div class="skill-item">Technical Documentation<span class="skill-bar"><span style="width:80%"></span></span></div>
+        </div>
+        <div class="skills-col">
+          <div class="skills-col-label">TRANSFERABLE</div>
+          <div class="skill-item">Problem Solving<span class="skill-bar"><span style="width:90%"></span></span></div>
+          <div class="skill-item">Analytical Thinking<span class="skill-bar"><span style="width:85%"></span></span></div>
+          <div class="skill-item">Teamwork<span class="skill-bar"><span style="width:90%"></span></span></div>
+          <div class="skill-item">Time Management<span class="skill-bar"><span style="width:80%"></span></span></div>
+          <div class="skill-item">Communication<span class="skill-bar"><span style="width:85%"></span></span></div>
+          <div class="skill-item">Engineering Principles<span class="skill-bar"><span style="width:70%"></span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [06] CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="sec-num-title">
+        <span class="sec-num">[06]</span>
+        <h2 class="sec-title">INITIATE<br/>CONTACT.</h2>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-orb">
+          <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="orb-svg">
+            <circle cx="200" cy="200" r="80" fill="#8b0000" opacity="0.85"/>
+            <ellipse cx="200" cy="200" rx="190" ry="70" stroke="white" stroke-width="0.8" opacity="0.5"/>
+            <ellipse cx="200" cy="200" rx="150" ry="190" stroke="white" stroke-width="0.8" opacity="0.4" transform="rotate(45 200 200)"/>
+            <ellipse cx="200" cy="200" rx="160" ry="60" stroke="white" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.3" transform="rotate(-20 200 200)"/>
+            <circle cx="370" cy="200" r="5" fill="white" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="contact-info">
+          <div class="contact-step">
+            <div class="step-label">STEP [1] — REACH OUT</div>
+            <p>Send an email or call to discuss part-time, placement, or entry-level opportunities.</p>
+            <a href="mailto:Akhil.kanumetta@gmail.com" class="contact-link">Akhil.kanumetta@gmail.com</a>
+          </div>
+          <div class="contact-step">
+            <div class="step-label">STEP [2] — AVAILABILITY</div>
+            <p>Monday after 2pm · Tuesday full day · Saturday full day · Sunday full day</p>
+          </div>
+          <div class="contact-step">
+            <div class="step-label">STEP [3] — CONNECT</div>
+            <p>Phone: <a href="tel:07824035891" class="contact-link">07824 035891</a> · Reading, UK</p>
+          </div>
+          <a href="mailto:Akhil.kanumetta@gmail.com" class="btn-red" style="margin-top:2rem;display:inline-flex">SEND MESSAGE <span class="btn-arrow">&#x25BA;</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span class="footer-copy">© 2026 AKHIL KANUMETTA · READING, UK</span>
+    <a href="#hero" class="footer-top">BACK TO TOP ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
